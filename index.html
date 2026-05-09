@@ -1,0 +1,201 @@
+
+
+Skip to content
+Using Gmail with screen readers
+Enable desktop notifications for Gmail.
+   OK  No thanks
+1 of 357
+file1
+Inbox
+
+Ayaan Khan Khan <ayaan88851@gmail.com>
+Attachments
+12:55 AM (8 hours ago)
+to me
+
+
+ 4 Attachments
+  •  Scanned by Gmail
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fassion Analyser</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="studio">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Fassion Analyser</p>
+            <div class="credit-row">
+              <p class="maker-credit">Made by Ayaan and ChatGPT 😢</p>
+              <p class="thanks-credit">Special thanks: Suvigya</p>
+            </div>
+          </div>
+          <div class="status-pill" id="modelStatus">Local analysis ready</div>
+        </div>
+
+        <div class="workspace">
+          <section class="app-page profile-page" id="profilePage" aria-label="Style profile setup">
+            <section class="flow-panel profile-panel" aria-label="Body profile builder">
+              <div class="section-head">
+                <h2>Style Profile</h2>
+                <span id="flowStatus">Step 1</span>
+              </div>
+
+              <div class="flow-step">
+                <div class="step-label">
+                  <span>01</span>
+                  <strong>Gender</strong>
+                </div>
+                <div class="choice-grid two" id="genderChoices">
+                  <button class="choice-card" type="button" data-gender="men">Men</button>
+                  <button class="choice-card" type="button" data-gender="women">Women</button>
+                </div>
+              </div>
+
+              <div class="flow-step locked" id="bodyStep">
+                <div class="step-label">
+                  <span>02</span>
+                  <strong>Body Type</strong>
+                </div>
+                <div class="choice-grid" id="bodyChoices"></div>
+              </div>
+            </section>
+          </section>
+
+          <section class="app-page scan-page" id="scanPage" hidden aria-label="Face scan page">
+            <section class="capture-panel locked" id="capturePanel" aria-label="Face image analyser">
+            <div class="panel-head">
+              <span>Face Input</span>
+                <strong>Full-window scan</strong>
+              </div>
+              <div class="media-frame">
+                <video id="camera" autoplay playsinline muted hidden></video>
+                <img id="preview" alt="Selected face preview" />
+                <canvas id="analysisCanvas" hidden></canvas>
+                <div class="scan-grid" aria-hidden="true"></div>
+                <div class="empty-state" id="emptyState">
+                  <span class="lens-icon" aria-hidden="true"></span>
+                  <strong>Ready for face analysis</strong>
+                  <span>Upload a clear portrait or activate camera input.</span>
+                </div>
+                <div class="face-box" id="faceBox" hidden></div>
+              </div>
+
+              <div class="capture-actions">
+                <button class="button" id="backToProfile" type="button">Back</button>
+                <label class="button primary" for="photoInput">Upload Photo</label>
+                <input id="photoInput" type="file" accept="image/*" hidden />
+                <button class="button" id="cameraButton" type="button">Use Camera</button>
+                <button class="icon-button" id="snapButton" type="button" aria-label="Capture camera frame" title="Capture" disabled>
+                  <span aria-hidden="true">◎</span>
+                </button>
+              </div>
+
+              <div class="tone-strip" id="toneStrip" aria-label="Detected skin colour samples"></div>
+            </section>
+          </section>
+
+          <section class="app-page results-page" id="resultsPage" hidden aria-label="Style recommendations">
+          <section class="insights-panel">
+            <div class="panel-head">
+              <span>Results</span>
+              <strong>Colour + outfit generation</strong>
+            </div>
+            <div class="analysis-grid">
+              <article class="metric">
+                <span>Depth</span>
+                <strong id="depthValue">Waiting</strong>
+              </article>
+              <article class="metric">
+                <span>Undertone</span>
+                <strong id="undertoneValue">Waiting</strong>
+              </article>
+              <article class="metric">
+                <span>Contrast</span>
+                <strong id="contrastValue">Waiting</strong>
+              </article>
+            </div>
+
+            <div class="occasion-row" role="group" aria-label="Occasion selector">
+              <button class="segment active" type="button" data-occasion="traditional">Traditional</button>
+              <button class="segment" type="button" data-occasion="formal">Formal</button>
+              <button class="segment" type="button" data-occasion="party">Party</button>
+              <button class="segment" type="button" data-occasion="casual">Casual</button>
+            </div>
+
+            <div class="recommendation">
+              <div>
+                <p class="eyebrow">Suggested Look</p>
+                <h2 id="lookTitle">Upload a face to begin</h2>
+              </div>
+              <p id="lookCopy">
+                The recommender will read face-region colour samples, estimate tone family and undertone, then build palettes and outfit ideas for the selected occasion.
+              </p>
+            </div>
+
+            <section class="palette-section" aria-label="Recommended colour palette">
+              <div class="section-head">
+                <h2>Colour Combinations</h2>
+                <span id="paletteLabel">Personal palette</span>
+              </div>
+              <div class="palette-grid" id="paletteGrid"></div>
+            </section>
+
+            <section class="outfit-section" aria-label="Outfit suggestions">
+              <div class="section-head">
+                <h2>Clothing Type</h2>
+                <span id="occasionLabel">Choose palette first</span>
+              </div>
+              <div class="outfit-list" id="outfitList"></div>
+            </section>
+
+            <section class="internet-section" aria-label="Detailed outfit guide">
+              <div class="section-head">
+                <h2>Detailed Outfit Guide</h2>
+                <span id="internetLabel">Choose clothing type</span>
+              </div>
+              <div class="internet-grid" id="internetGrid"></div>
+            </section>
+
+            <section class="accessory-section" aria-label="Glasses and sunglasses recommendations">
+              <div class="section-head">
+                <h2>Glasses & Sunglasses</h2>
+                <span id="glassesLabel">Choose face shape</span>
+              </div>
+              <div class="choice-grid face-shape-grid" id="faceShapeChoices">
+                <button class="choice-card" type="button" data-face-shape="oval">Oval</button>
+                <button class="choice-card" type="button" data-face-shape="round">Round</button>
+                <button class="choice-card" type="button" data-face-shape="square">Square</button>
+                <button class="choice-card" type="button" data-face-shape="heart">Heart</button>
+                <button class="choice-card" type="button" data-face-shape="diamond">Diamond</button>
+              </div>
+              <div class="accessory-grid" id="glassesGrid"></div>
+            </section>
+          </section>
+          </section>
+
+          <div class="quality-modal" id="qualityModal" hidden role="dialog" aria-modal="true" aria-labelledby="qualityTitle">
+            <div class="quality-card">
+              <p class="eyebrow">Face scan requirement</p>
+              <h2 id="qualityTitle">Keep your full face clearly visible</h2>
+              <p>
+                Make sure your face is in good light and visible from hairline to chin. Avoid hair, hands, masks,
+                harsh shadows, or cropped selfies covering the face.
+              </p>
+              <button class="button primary" id="qualityContinue" type="button">Continue</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+index.html
+Displaying index.html.

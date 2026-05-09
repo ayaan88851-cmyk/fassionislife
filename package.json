@@ -1,0 +1,15 @@
+
+{
+  "name": "fassion-analyser",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "PORT=5174 node server.mjs",
+    "check": "node --check server.mjs && node --check script.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
